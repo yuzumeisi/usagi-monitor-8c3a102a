@@ -33,11 +33,11 @@ padding:6px 12px;font-size:13px;white-space:nowrap;pointer-events:none}</style><
 <section class="card"><div class="row"><span>こなた週間枠</span><strong>95%</strong></div>
 <div class="track"><div class="bar" style="width:95%;background:#2dd4bf"></div></div>
 <p>01/05 14:16:00 ・ 残り 6日 4時間 39分</p></section>
-<footer data-generated="1798590982">最終更新 2026/12/30 09:36:22</footer>
+<footer data-generated="1798590986">最終更新 2026/12/30 09:36:26</footer>
 </main>
 <script>
 const footer = document.querySelector("footer");
-const expiresAt = (Number(footer.dataset.generated) + 15 * 60) * 1000;
+const expiresAt = (Number(footer.dataset.generated) + 25 * 60) * 1000;
 function checkFreshness() {
   const remaining = expiresAt - Date.now();
   if (remaining > 0) {
@@ -51,7 +51,7 @@ checkFreshness();
 function refresh() {
   location.replace(location.pathname + "?t=" + Date.now());
 }
-setTimeout(refresh, 5 * 60 * 1000);
+setTimeout(refresh, 10 * 60 * 1000);
 
 const pullHint = document.getElementById("pullHint");
 const content = document.querySelector("main");
