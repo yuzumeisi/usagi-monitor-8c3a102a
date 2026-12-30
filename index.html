@@ -15,23 +15,26 @@ h1{font-size:26px;margin:4px 0 16px}h2{font-size:15px;margin:20px 0 8px;color:#a
 .bar{height:100%;border-radius:5px}p{margin:0;color:#aebbd0;font-size:13px}
 footer{color:#aebbd0;font-size:13px;margin-top:16px}
 footer.stale{color:#fb923c}
+main{transition:transform 220ms ease-out}
 #pullHint{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:1;
 background:#212b3a;color:#edf1f7;border:1px solid #3b4759;border-radius:16px;
 padding:6px 12px;font-size:13px;white-space:nowrap;pointer-events:none}</style></head><body>
 <div id="pullHint" hidden></div>
+<main>
 <h1>🐰 みんなの利用量</h1>
 <h2>かがみん (ChatGPT)</h2>
-<section class="card"><div class="row"><span>5 時間枠</span><strong>100%</strong></div>
-<div class="track"><div class="bar" style="width:100%;background:#2dd4bf"></div></div>
-<p>12/30 14:28:13 ・ 残り 5時間 0分</p></section>
+<section class="card"><div class="row"><span>5 時間枠</span><strong>99%</strong></div>
+<div class="track"><div class="bar" style="width:99%;background:#2dd4bf"></div></div>
+<p>12/30 14:28:55 ・ 残り 4時間 59分</p></section>
 <section class="card"><div class="row"><span>週間枠</span><strong>90%</strong></div>
 <div class="track"><div class="bar" style="width:90%;background:#2dd4bf"></div></div>
-<p>01/05 09:47:56 ・ 残り 6日 0時間 19分</p></section>
+<p>01/05 09:47:57 ・ 残り 6日 0時間 18分</p></section>
 <h2>こなた (Muse)</h2>
 <section class="card"><div class="row"><span>こなた週間枠</span><strong>95%</strong></div>
 <div class="track"><div class="bar" style="width:95%;background:#2dd4bf"></div></div>
-<p>01/05 14:16:00 ・ 残り 6日 4時間 47分</p></section>
-<footer data-generated="1798590490">最終更新 2026/12/30 09:28:10</footer>
+<p>01/05 14:16:00 ・ 残り 6日 4時間 46分</p></section>
+<footer data-generated="1798590570">最終更新 2026/12/30 09:29:30</footer>
+</main>
 <script>
 const footer = document.querySelector("footer");
 const expiresAt = (Number(footer.dataset.generated) + 15 * 60) * 1000;
@@ -51,11 +54,14 @@ function refresh() {
 setTimeout(refresh, 5 * 60 * 1000);
 
 const pullHint = document.getElementById("pullHint");
+const content = document.querySelector("main");
 const pullThreshold = 70;
 let startTouch = null;
 function cancelPull() {
   startTouch = null;
   pullHint.hidden = true;
+  content.style.transition = "";
+  content.style.transform = "";
 }
 document.addEventListener("touchstart", event => {
   cancelPull();
@@ -72,6 +78,8 @@ document.addEventListener("touchmove", event => {
     return;
   }
   if (event.cancelable) event.preventDefault();
+  content.style.transition = "none";
+  content.style.transform = `translateY(${Math.min(distance / 2, 90)}px)`;
   pullHint.textContent = distance >= pullThreshold ? "離して更新" : "↓ 引っ張って更新";
   pullHint.hidden = false;
 }, {passive: false});
